@@ -11,9 +11,9 @@
   <meta property="og:url" content="https://mrsuprastin.github.io/MEGET/" />
   <meta id="og-title" property="og:title" content="MEGET Browser — Приватный 3D-браузер" />
   <meta property="og:description" content="Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц и скачивание для Windows." />
-  <meta property="og:image" content="https://mrsuprastin.github.io/MEGET/meget-model.png" />
+  <meta property="og:image" content="https://mrsuprastin.github.io/MEGET/meget-browser-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://mrsuprastin.github.io/MEGET/meget-model.png" />
+  <meta name="twitter:image" content="https://mrsuprastin.github.io/MEGET/meget-browser-banner.png" />
 
   <style>
     :root {
@@ -124,7 +124,7 @@
       grid-template-columns: 1.05fr 0.95fr;
       gap: 36px;
       align-items: center;
-      margin-bottom: 54px;
+      margin-bottom: 48px;
       perspective: 1200px;
     }
 
@@ -250,6 +250,48 @@
       font-weight: 700;
     }
 
+    .browser-banner {
+      background: rgba(6, 16, 36, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 48px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .browser-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .browser-banner-head h2 {
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .browser-banner-tag {
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .browser-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
     .section-title {
       font-size: 28px;
       font-weight: 800;
@@ -348,7 +390,7 @@
       border: 1px solid rgba(42, 133, 255, 0.25);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 13px;
     }
 
@@ -375,6 +417,7 @@
     }
 
     .trust-note {
+      margin-top: 6px;
       font-size: 14px;
       line-height: 1.6;
       color: var(--muted);
@@ -463,6 +506,14 @@
       </div>
     </section>
 
+    <section class="browser-banner">
+      <div class="browser-banner-head">
+        <h2 data-i18n="bannerTitle">Интерфейс браузера MEGET</h2>
+        <span class="browser-banner-tag" data-i18n="bannerTag">Qt WebEngine • Dark 3D UI</span>
+      </div>
+      <img class="browser-banner-img" src="meget-browser-banner.png" alt="Баннер окна браузера MEGET" />
+    </section>
+
     <h2 class="section-title" data-i18n="featuresTitle">Почему выбирают MEGET</h2>
     <section class="features">
       <div class="card tilt">
@@ -490,7 +541,12 @@
       <div class="sha-row">
         <strong data-i18n="shaLabel">SHA-256:</strong>
         <code class="sha-code" id="sha-value">a9c00471c8d850c406ae781d68f90df03cc781a508d2d14715a7e697095ba316</code>
-        <button class="copy-btn" type="button" id="copy-sha" data-i18n="copyBtn">Копировать</button>
+        <button class="copy-btn" type="button" data-copy-target="sha-value" data-i18n="copyBtn">Копировать</button>
+      </div>
+      <div class="sha-row">
+        <strong>PowerShell:</strong>
+        <code class="sha-code" id="ps-check">(Get-FileHash .\MEGET.exe -Algorithm SHA256).Hash -eq "a9c00471c8d850c406ae781d68f90df03cc781a508d2d14715a7e697095ba316"</code>
+        <button class="copy-btn" type="button" data-copy-target="ps-check" data-i18n="copyBtn">Копировать</button>
       </div>
       <p class="trust-note" data-i18n="trustNote">
         Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.
@@ -521,6 +577,8 @@
         downloadBtn2: "Скачать сейчас",
         meta: "Бесплатно • Мгновенная ссылка • Windows 10/11",
         promoCaption: "MEGET • Стиль • Свобода • Приватность",
+        bannerTitle: "Интерфейс браузера MEGET",
+        bannerTag: "Qt WebEngine • Dark 3D UI",
         featuresTitle: "Почему выбирают MEGET",
         f1Title: "Акцент на приватность",
         f1Desc: "Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.",
@@ -548,6 +606,8 @@
         downloadBtn2: "Download Now",
         meta: "Free • Direct Link • Windows 10/11",
         promoCaption: "MEGET • Style • Freedom • Privacy",
+        bannerTitle: "MEGET Browser Interface",
+        bannerTag: "Qt WebEngine • Dark 3D UI",
         featuresTitle: "Why Choose MEGET",
         f1Title: "Privacy-First Setup",
         f1Desc: "Clean start without extra account background services, with straightforward control over tabs and history.",
@@ -575,6 +635,8 @@
         downloadBtn2: "ჩამოტვირთე ახლა",
         meta: "უფასო • პირდაპირი ბმული • Windows 10/11",
         promoCaption: "MEGET • სტილი • თავისუფლება • პრივატულობა",
+        bannerTitle: "MEGET ბრაუზერის ინტერფეისი",
+        bannerTag: "Qt WebEngine • Dark 3D UI",
         featuresTitle: "რატომ ირჩევენ MEGET-ს",
         f1Title: "პრივატულობაზე ფოკუსი",
         f1Desc: "სუფთა სტარტი ზედმეტი ფონური სერვისების გარეშე და ჩანართებისა თუ ისტორიის მარტივი მართვა.",
@@ -621,14 +683,16 @@
       });
     });
 
-    const copyBtn = document.getElementById('copy-sha');
-    const shaEl = document.getElementById('sha-value');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(shaEl.textContent.trim());
-        copyBtn.textContent = i18n[currentLang].copiedBtn;
-        setTimeout(() => { copyBtn.textContent = i18n[currentLang].copyBtn; }, 1600);
-      } catch (_) {}
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          btn.textContent = i18n[currentLang].copiedBtn;
+          setTimeout(() => { btn.textContent = i18n[currentLang].copyBtn; }, 1600);
+        } catch (_) {}
+      });
     });
 
     document.querySelectorAll('.tilt').forEach(el => {
