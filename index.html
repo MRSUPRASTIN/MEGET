@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MEGET Browser — Приватный 3D-браузер</title>
+  <meta id="meta-desc" name="description" content="MEGET — десктопный браузер на базе Qt WebEngine (Chromium) с тёмно-синим 3D-интерфейсом и фокусом на приватность." />
+  <link rel="canonical" href="https://mrsuprastin.github.io/MEGET/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mrsuprastin.github.io/MEGET/" />
+  <meta id="og-title" property="og:title" content="MEGET Browser — Приватный 3D-браузер" />
+  <meta property="og:description" content="Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц и скачивание для Windows." />
+  <meta property="og:image" content="https://mrsuprastin.github.io/MEGET/meget-model.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mrsuprastin.github.io/MEGET/meget-model.png" />
+
   <style>
     :root {
       --bg-dark: #030712;
@@ -31,7 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* Анимированный 3D-фон */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -49,7 +59,6 @@
       padding: 24px 20px 60px;
     }
 
-    /* Шапка */
     header {
       display: flex;
       justify-content: space-between;
@@ -110,7 +119,6 @@
       box-shadow: 0 0 16px var(--neon-glow);
     }
 
-    /* Главный блок (Hero) */
     .hero {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -187,7 +195,6 @@
       color: var(--muted);
     }
 
-    /* 3D карточка с девушкой */
     .hero-visual {
       position: relative;
       transform-style: preserve-3d;
@@ -243,7 +250,6 @@
       font-weight: 700;
     }
 
-    /* Карточки преимуществ */
     .section-title {
       font-size: 28px;
       font-weight: 800;
@@ -257,7 +263,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
       perspective: 1000px;
-      margin-bottom: 50px;
+      margin-bottom: 42px;
     }
 
     .card {
@@ -300,7 +306,80 @@
       color: var(--muted);
     }
 
-    /* Нижний блок скачивания */
+    .trust-box {
+      background: rgba(6, 16, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 42px;
+      backdrop-filter: blur(14px);
+    }
+
+    .trust-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .trust-head h3 {
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .release-pill {
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .sha-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid rgba(42, 133, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .sha-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #bae6fd;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .copy-btn {
+      background: rgba(42, 133, 255, 0.22);
+      color: #fff;
+      border: 1px solid rgba(124, 196, 255, 0.45);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover {
+      background: var(--neon);
+    }
+
+    .trust-note {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
     .download-banner {
       text-align: center;
       padding: 40px 24px;
@@ -362,7 +441,7 @@
 
     <section class="hero">
       <div>
-        <div class="badge" data-i18n="badge">⚡ Версия для Windows • Chromium Engine</div>
+        <div class="badge" data-i18n="badge">⚡ Windows • Qt WebEngine (Chromium)</div>
         <h1 data-i18n="title">Приватный браузер нового поколения MEGET</h1>
         <p class="subtitle" data-i18n="subtitle">
           Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.
@@ -378,8 +457,7 @@
 
       <div class="hero-visual tilt">
         <div class="promo-card">
-          <!-- Положите вашу картинку рядом с index.html и назовите её meget-model.png -->
-          <img class="model-img" src="meget-model.png" alt="MEGET Browser Promo" />
+          <img class="model-img" src="meget-model.png" alt="Промо-иллюстрация браузера MEGET" />
           <div class="promo-caption" data-i18n="promoCaption">MEGET • Стиль • Свобода • Приватность</div>
         </div>
       </div>
@@ -389,19 +467,34 @@
     <section class="features">
       <div class="card tilt">
         <div class="card-icon">🛡️</div>
-        <h3 data-i18n="f1Title">Приватность по умолчанию</h3>
-        <p data-i18n="f1Desc">Никакой навязчивой слежки и лишних сервисов. Чистый старт и полный контроль над вашим веб-серфингом.</p>
+        <h3 data-i18n="f1Title">Акцент на приватность</h3>
+        <p data-i18n="f1Desc">Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.</p>
       </div>
       <div class="card tilt">
         <div class="card-icon">🚀</div>
-        <h3 data-i18n="f2Title">Движок Chromium</h3>
-        <p data-i18n="f2Desc">Настоящий браузер на базе Qt WebEngine: открывает любые современные сайты, видео и веб-приложения без ограничений.</p>
+        <h3 data-i18n="f2Title">Движок Chromium в Qt WebEngine</h3>
+        <p data-i18n="f2Desc">Настольная сборка на базе Qt WebEngine с рендерингом Chromium: открывает современные сайты и веб-приложения.</p>
       </div>
       <div class="card tilt">
         <div class="card-icon">💎</div>
         <h3 data-i18n="f3Title">3D-эстетика</h3>
         <p data-i18n="f3Desc">Глубокий тёмно-синий глассморфизм, неоновые акценты и комфортный для глаз интерфейс для долгой работы.</p>
       </div>
+    </section>
+
+    <section class="trust-box">
+      <div class="trust-head">
+        <h3 data-i18n="trustTitle">Проверка сборки и запуск в Windows</h3>
+        <span class="release-pill" data-i18n="releasePill">MEGET.exe • ~200 MB • Unsigned</span>
+      </div>
+      <div class="sha-row">
+        <strong data-i18n="shaLabel">SHA-256:</strong>
+        <code class="sha-code" id="sha-value">a9c00471c8d850c406ae781d68f90df03cc781a508d2d14715a7e697095ba316</code>
+        <button class="copy-btn" type="button" id="copy-sha" data-i18n="copyBtn">Копировать</button>
+      </div>
+      <p class="trust-note" data-i18n="trustNote">
+        Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.
+      </p>
     </section>
 
     <section class="download-banner">
@@ -417,10 +510,11 @@
   </div>
 
   <script>
-    // Локализация RU / EN / KA
     const i18n = {
       ru: {
-        badge: "⚡ Версия для Windows • Chromium Engine",
+        pageTitle: "MEGET Browser — Приватный 3D-браузер",
+        metaDesc: "MEGET — десктопный браузер на базе Qt WebEngine (Chromium) с тёмно-синим 3D-интерфейсом и фокусом на приватность.",
+        badge: "⚡ Windows • Qt WebEngine (Chromium)",
         title: "Приватный браузер нового поколения MEGET",
         subtitle: "Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.",
         downloadBtn: "Скачать MEGET",
@@ -428,71 +522,115 @@
         meta: "Бесплатно • Мгновенная ссылка • Windows 10/11",
         promoCaption: "MEGET • Стиль • Свобода • Приватность",
         featuresTitle: "Почему выбирают MEGET",
-        f1Title: "Приватность по умолчанию",
-        f1Desc: "Никакой навязчивой слежки и лишних сервисов. Чистый старт и полный контроль над вашим веб-серфингом.",
-        f2Title: "Движок Chromium",
-        f2Desc: "Настоящий браузер на базе Qt WebEngine: открывает любые современные сайты, видео и веб-приложения без ограничений.",
+        f1Title: "Акцент на приватность",
+        f1Desc: "Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.",
+        f2Title: "Движок Chromium в Qt WebEngine",
+        f2Desc: "Настольная сборка на базе Qt WebEngine с рендерингом Chromium: открывает современные сайты и веб-приложения.",
         f3Title: "3D-эстетика",
         f3Desc: "Глубокий тёмно-синий глассморфизм, неоновые акценты и комфортный для глаз интерфейс для долгой работы.",
+        trustTitle: "Проверка сборки и запуск в Windows",
+        releasePill: "MEGET.exe • ~200 MB • Unsigned",
+        shaLabel: "SHA-256:",
+        copyBtn: "Копировать",
+        copiedBtn: "Скопировано",
+        trustNote: "Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.",
         bottomTitle: "Готовы попробовать MEGET?",
         bottomDesc: "Нажмите кнопку ниже для мгновенного перехода к загрузке браузера с Яндекс.Диска.",
         footer: "© 2026 MEGET Browser. Все права защищены."
       },
       en: {
-        badge: "⚡ Windows Edition • Chromium Engine",
+        pageTitle: "MEGET Browser — Private 3D Browser",
+        metaDesc: "MEGET is a desktop browser powered by Qt WebEngine (Chromium) with a dark-blue 3D interface and privacy focus.",
+        badge: "⚡ Windows • Qt WebEngine (Chromium)",
         title: "Next-Gen Private Browser MEGET",
-        subtitle: "Deep dark-blue 3D interface, instant page loading, minimal telemetry, and smooth tab management. Built for speed, style, and privacy.",
+        subtitle: "Deep dark-blue 3D interface, fast page loading, minimal telemetry, and smooth tab management. Built for speed, style, and privacy.",
         downloadBtn: "Download MEGET",
         downloadBtn2: "Download Now",
         meta: "Free • Direct Link • Windows 10/11",
         promoCaption: "MEGET • Style • Freedom • Privacy",
         featuresTitle: "Why Choose MEGET",
-        f1Title: "Privacy by Default",
-        f1Desc: "No intrusive tracking or unnecessary background services. A clean start and full control over your browsing.",
-        f2Title: "Chromium Engine",
-        f2Desc: "A real desktop browser powered by Qt WebEngine: opens any modern website, video, or web app without limits.",
+        f1Title: "Privacy-First Setup",
+        f1Desc: "Clean start without extra account background services, with straightforward control over tabs and history.",
+        f2Title: "Chromium via Qt WebEngine",
+        f2Desc: "Desktop build powered by Qt WebEngine with Chromium rendering for modern websites and web apps.",
         f3Title: "3D Aesthetics",
         f3Desc: "Deep dark-blue glassmorphism, neon accents, and an eye-friendly interface designed for long sessions.",
+        trustTitle: "Build Verification & Windows Launch",
+        releasePill: "MEGET.exe • ~200 MB • Unsigned",
+        shaLabel: "SHA-256:",
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
+        trustNote: "This build is not signed with a commercial Code Signing certificate: Windows SmartScreen or Smart App Control (especially inside Windows Sandbox) may prompt or block execution. Verify the SHA-256 checksum first.",
         bottomTitle: "Ready to Try MEGET?",
         bottomDesc: "Click the button below for an instant download link via Yandex Disk.",
         footer: "© 2026 MEGET Browser. All rights reserved."
       },
       ka: {
-        badge: "⚡ Windows ვერსია • Chromium ძრავა",
-        title: "ახალი თაობის პირადი ბრაუზერი MEGET",
-        subtitle: "მუქი ლურჯი 3D ინტერფეისი, გვერდების მყისიერი ჩატვირთვა, მინიმალური ტელემეტრია და ჩანართების მოსახერხებელი მართვა. შექმნილია სისწრაფისთვის, სტილისა და კონფიდენციალურობისთვის.",
+        pageTitle: "MEGET Browser — 3D ბრაუზერი",
+        metaDesc: "MEGET — დესკტოპ ბრაუზერი Qt WebEngine (Chromium) ბაზაზე, მუქი ლურჯი 3D ინტერფეისით.",
+        badge: "⚡ Windows • Qt WebEngine (Chromium)",
+        title: "ახალი თაობის ბრაუზერი MEGET",
+        subtitle: "მუქი ლურჯი 3D ინტერფეისი, გვერდების სწრაფი ჩატვირთვა, მინიმალური ტელემეტრია და ჩანართების მოსახერხებელი მართვა.",
         downloadBtn: "ჩამოტვირთე MEGET",
         downloadBtn2: "ჩამოტვირთე ახლა",
         meta: "უფასო • პირდაპირი ბმული • Windows 10/11",
-        promoCaption: "MEGET • სტილი • თავისუფლება • კონფიდენციალურობა",
+        promoCaption: "MEGET • სტილი • თავისუფლება • პრივატულობა",
         featuresTitle: "რატომ ირჩევენ MEGET-ს",
-        f1Title: "პრივატულობა სტანდარტულად",
-        f1Desc: "ზედმეტი თვალთვალისა და არასაჭირო სერვისების გარეშე. სუფთა დაწყება და სრული კონტროლი თქვენს სერფინგზე.",
-        f2Title: "Chromium ძრავა",
-        f2Desc: "ნამდვილი დესკტოპ ბრაუზერი Qt WebEngine-ის ბაზაზე: ხსნის ნებისმიერ თანამედროვე საიტს, ვიდეოსა და ვებ-აპლიკაციას.",
+        f1Title: "პრივატულობაზე ფოკუსი",
+        f1Desc: "სუფთა სტარტი ზედმეტი ფონური სერვისების გარეშე და ჩანართებისა თუ ისტორიის მარტივი მართვა.",
+        f2Title: "Chromium Qt WebEngine-ში",
+        f2Desc: "დესკტოპ ვერსია Qt WebEngine-ის ბაზაზე Chromium რენდერინგით თანამედროვე საიტებისთვის.",
         f3Title: "3D ესთეტიკა",
-        f3Desc: "ღრმა მუქი ლურჯი გლასმორფიზმი, ნეონის აქცენტები და თვალებისთვის კომფორტული ინტერფეისი.",
+        f3Desc: "ღრმა მუქი ლურჯი გლასმორფიზმი, ნეონის აქცენტები და თვალისთვის კომფორტული ინტერფეისი.",
+        trustTitle: "ბილდის შემოწმება და გაშვება Windows-ზე",
+        releasePill: "MEGET.exe • ~200 MB • Unsigned",
+        shaLabel: "SHA-256:",
+        copyBtn: "კოპირება",
+        copiedBtn: "დაკოპირდა",
+        trustNote: "ბილდს არ აქვს კომერციული Code Signing სერტიფიკატი: Windows SmartScreen-მა ან Smart App Control-მა (განსაკუთრებით Windows Sandbox-ში) შესაძლოა დაბლოკოს გაშვება. გაშვებამდე შეამოწმეთ SHA-256.",
         bottomTitle: "მზად ხართ MEGET-ის გამოსაცდელად?",
-        bottomDesc: "დააჭირეთ ღილაკს ქვემოთ Яндекс.Диск-იდან მყისიერი ჩამოტვირთვისთვის.",
+        bottomDesc: "დააჭირეთ ღილაკს ქვემოთ Yandex Disk-იდან სწრაფი გადასვლისთვის.",
         footer: "© 2026 MEGET Browser. ყველა უფლება დაცულია."
       }
     };
 
+    let currentLang = "ru";
     const buttons = document.querySelectorAll('.lang-btn');
+    const metaDesc = document.getElementById('meta-desc');
+    const ogTitle = document.getElementById('og-title');
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+      if (ogTitle) ogTitle.setAttribute("content", dict.pageTitle);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.documentElement.lang = lang;
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          if (i18n[lang][key]) el.textContent = i18n[lang][key];
-        });
+        applyLang(btn.dataset.lang);
       });
     });
 
-    // 3D-наклон карточек при движении мыши
+    const copyBtn = document.getElementById('copy-sha');
+    const shaEl = document.getElementById('sha-value');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shaEl.textContent.trim());
+        copyBtn.textContent = i18n[currentLang].copiedBtn;
+        setTimeout(() => { copyBtn.textContent = i18n[currentLang].copyBtn; }, 1600);
+      } catch (_) {}
+    });
+
     document.querySelectorAll('.tilt').forEach(el => {
       el.addEventListener('mousemove', e => {
         const rect = el.getBoundingClientRect();
@@ -505,7 +643,6 @@
       });
     });
 
-    // Анимированный фон (неоновые частицы и сетка)
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let w, h, particles;
