@@ -6,7 +6,6 @@
   <title>MEGET Browser — Приватный 3D-браузер</title>
   <meta id="meta-desc" name="description" content="MEGET — десктопный браузер на базе Qt WebEngine (Chromium) с тёмно-синим 3D-интерфейсом и фокусом на приватность." />
   <link rel="canonical" href="https://mrsuprastin.github.io/MEGET/" />
-
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mrsuprastin.github.io/MEGET/" />
   <meta id="og-title" property="og:title" content="MEGET Browser — Приватный 3D-браузер" />
@@ -26,514 +25,213 @@
       --cyan: #38bdf8;
       --text: #e8f2ff;
       --muted: #93b4dc;
+      --accent2: #a855f7;
+      --success: #22c55e;
+      --danger: #ef4444;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    html, body {
-      min-height: 100%;
-      background: radial-gradient(circle at 20% 20%, #0d234a 0%, var(--bg-deep) 45%, var(--bg-dark) 100%);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 22px;
-      background: rgba(6, 16, 36, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
-      margin-bottom: 40px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #fff;
-      text-shadow: 0 0 18px var(--neon-glow);
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      box-shadow: 0 0 20px rgba(42, 133, 255, 0.6);
-    }
-
-    .lang-switch {
-      display: flex;
-      gap: 8px;
-    }
-
-    .lang-btn {
-      background: rgba(13, 33, 68, 0.7);
-      color: var(--muted);
-      border: 1px solid rgba(42, 133, 255, 0.25);
-      padding: 7px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      transition: 0.25s;
-    }
-
-    .lang-btn:hover,
-    .lang-btn.active {
-      background: var(--neon);
-      color: #fff;
-      border-color: #7cc4ff;
-      box-shadow: 0 0 16px var(--neon-glow);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 36px;
-      align-items: center;
-      margin-bottom: 48px;
-      perspective: 1200px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(42, 133, 255, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--cyan);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(36px, 5vw, 56px);
-      line-height: 1.1;
-      font-weight: 900;
-      margin-bottom: 18px;
-      background: linear-gradient(90deg, #ffffff 0%, #90cdf4 55%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 8px 30px rgba(42, 133, 255, 0.25);
-    }
-
-    .subtitle {
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 34px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-      color: #fff;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      border: 1px solid rgba(186, 230, 253, 0.55);
-      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-download:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 18px 45px rgba(14, 165, 233, 0.65);
-    }
-
-    .meta-note {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .hero-visual {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-    }
-
-    .promo-card {
-      position: relative;
-      border-radius: 28px;
-      padding: 26px 22px 10px;
-      background: linear-gradient(145deg, rgba(13, 35, 74, 0.72), rgba(5, 13, 30, 0.88));
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(42, 133, 255, 0.22);
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .promo-card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .model-img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      filter: drop-shadow(0 20px 30px rgba(14, 165, 233, 0.35));
-      transform: translateZ(35px);
-      animation: floatY 5s ease-in-out infinite;
-    }
-
-    @keyframes floatY {
-      0%, 100% { transform: translateZ(35px) translateY(0px); }
-      50% { transform: translateZ(35px) translateY(-10px); }
-    }
-
-    .promo-caption {
-      position: relative;
-      z-index: 2;
-      padding: 12px 10px 16px;
-      font-size: 13px;
-      color: var(--cyan);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .browser-banner {
-      background: rgba(6, 16, 36, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 48px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .browser-banner-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .browser-banner-head h2 {
-      font-size: 20px;
-      color: #fff;
-    }
-
-    .browser-banner-tag {
-      font-size: 12px;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .browser-banner-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .section-title {
-      font-size: 28px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 28px;
-      color: #fff;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      perspective: 1000px;
-      margin-bottom: 42px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: #60a5fa;
-      box-shadow: 0 22px 45px rgba(37, 99, 235, 0.28);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(42, 133, 255, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      margin-bottom: 16px;
-    }
-
-    .card h3 {
-      font-size: 19px;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .card p {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .trust-box {
-      background: rgba(6, 16, 36, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 28px;
-      margin-bottom: 42px;
-      backdrop-filter: blur(14px);
-    }
-
-    .trust-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .trust-head h3 {
-      font-size: 19px;
-      color: #fff;
-    }
-
-    .release-pill {
-      font-size: 12px;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .sha-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      background: rgba(3, 7, 18, 0.75);
-      border: 1px solid rgba(42, 133, 255, 0.25);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    .sha-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #bae6fd;
-      word-break: break-all;
-      flex: 1;
-    }
-
-    .copy-btn {
-      background: rgba(42, 133, 255, 0.22);
-      color: #fff;
-      border: 1px solid rgba(124, 196, 255, 0.45);
-      border-radius: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .copy-btn:hover {
-      background: var(--neon);
-    }
-
-    .trust-note {
-      margin-top: 6px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .download-banner {
-      text-align: center;
-      padding: 40px 24px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(16, 42, 82, 0.78), rgba(7, 17, 36, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 50px rgba(37, 99, 235, 0.22);
-    }
-
-    .download-banner h2 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .download-banner p {
-      color: var(--muted);
-      margin-bottom: 24px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 13px;
-      color: rgba(147, 180, 220, 0.7);
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .features {
-        grid-template-columns: 1fr;
-      }
-      header {
-        flex-direction: column;
-        gap: 14px;
-      }
-    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+    html,body { min-height:100%; background:radial-gradient(circle at 20% 20%,#0d234a 0%,var(--bg-deep) 45%,var(--bg-dark) 100%); color:var(--text); overflow-x:hidden; }
+    body.light { --bg-dark:#f0f4ff; --bg-deep:#e8eeff; --card-bg:rgba(255,255,255,0.7); --border:rgba(42,133,255,0.4); --text:#0b1a33; --muted:#3a5a8a; background:radial-gradient(circle at 20% 20%,#dbeafe 0%,#eef2ff 45%,#f8fafc 100%); }
+    #bg-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    #cursor-glow { position:fixed; width:320px; height:320px; border-radius:50%; pointer-events:none; z-index:2; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(56,189,248,0.18) 0%,transparent 70%); mix-blend-mode:screen; transition:opacity .3s; }
+    .wrapper { position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:24px 20px 80px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:14px 22px; background:rgba(6,16,36,0.65); border:1px solid var(--border); border-radius:18px; backdrop-filter:blur(16px); box-shadow:0 10px 35px rgba(0,0,0,0.45); margin-bottom:40px; gap:12px; flex-wrap:wrap; }
+    body.light header { background:rgba(255,255,255,0.7); }
+    .brand { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:900; letter-spacing:3px; color:#fff; text-shadow:0 0 18px var(--neon-glow); }
+    body.light .brand { color:#0b1a33; text-shadow:none; }
+    .brand-icon { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#1d4ed8,#06b6d4); display:grid; place-items:center; font-weight:900; box-shadow:0 0 20px rgba(42,133,255,0.6); color:#fff; }
+    .header-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .icon-btn { background:rgba(13,33,68,0.7); color:var(--muted); border:1px solid rgba(42,133,255,0.25); padding:7px 12px; border-radius:10px; cursor:pointer; font-weight:700; font-size:13px; transition:.25s; display:inline-flex; align-items:center; gap:6px; }
+    body.light .icon-btn { background:rgba(255,255,255,0.8); }
+    .icon-btn:hover,.icon-btn.active { background:var(--neon); color:#fff; border-color:#7cc4ff; box-shadow:0 0 16px var(--neon-glow); }
+    .lang-switch { display:flex; gap:8px; }
+    .lang-btn { background:rgba(13,33,68,0.7); color:var(--muted); border:1px solid rgba(42,133,255,0.25); padding:7px 14px; border-radius:10px; cursor:pointer; font-weight:700; font-size:13px; transition:.25s; }
+    body.light .lang-btn { background:rgba(255,255,255,0.8); }
+    .lang-btn:hover,.lang-btn.active { background:var(--neon); color:#fff; border-color:#7cc4ff; box-shadow:0 0 16px var(--neon-glow); }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center; margin-bottom:48px; perspective:1200px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border-radius:999px; background:rgba(42,133,255,0.14); border:1px solid rgba(56,189,248,0.4); color:var(--cyan); font-size:13px; font-weight:600; margin-bottom:18px; }
+    h1 { font-size:clamp(36px,5vw,56px); line-height:1.1; font-weight:900; margin-bottom:18px; background:linear-gradient(90deg,#ffffff 0%,#90cdf4 55%,#38bdf8 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 8px 30px rgba(42,133,255,0.25); }
+    body.light h1 { background:linear-gradient(90deg,#0b1a33 0%,#1d4ed8 55%,#0ea5e9 100%); -webkit-background-clip:text; }
+    .subtitle { font-size:17px; line-height:1.65; color:var(--muted); margin-bottom:28px; max-width:560px; }
+    .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+    .btn-download { display:inline-flex; align-items:center; gap:12px; padding:16px 34px; border-radius:16px; background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%); color:#fff; text-decoration:none; font-size:17px; font-weight:800; letter-spacing:.4px; border:1px solid rgba(186,230,253,0.55); box-shadow:0 12px 35px rgba(37,99,235,0.45),inset 0 1px 0 rgba(255,255,255,0.35); transition:transform .2s ease,box-shadow .2s ease; position:relative; overflow:hidden; }
+    .btn-download:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 18px 45px rgba(14,165,233,0.65); }
+    .btn-download .ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,0.45); transform:scale(0); animation:ripple .6s linear; pointer-events:none; }
+    @keyframes ripple { to { transform:scale(4); opacity:0; } }
+    .meta-note { font-size:13px; color:var(--muted); }
+    .hero-visual { position:relative; transform-style:preserve-3d; transition:transform .15s ease-out; }
+    .promo-card { position:relative; border-radius:28px; padding:26px 22px 10px; background:linear-gradient(145deg,rgba(13,35,74,0.72),rgba(5,13,30,0.88)); border:1px solid var(--border); backdrop-filter:blur(18px); box-shadow:0 25px 60px rgba(0,0,0,0.6),0 0 40px rgba(42,133,255,0.22); overflow:hidden; text-align:center; }
+    body.light .promo-card { background:linear-gradient(145deg,rgba(255,255,255,0.8),rgba(230,240,255,0.88)); }
+    .promo-card::before { content:""; position:absolute; inset:-40%; background:radial-gradient(circle,rgba(56,189,248,0.22) 0%,transparent 60%); pointer-events:none; animation:spin 12s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .model-img { position:relative; z-index:2; width:100%; max-width:520px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 20px 30px rgba(14,165,233,0.35)); transform:translateZ(35px); animation:floatY 5s ease-in-out infinite; }
+    @keyframes floatY { 0%,100%{transform:translateZ(35px) translateY(0)} 50%{transform:translateZ(35px) translateY(-12px)} }
+    .promo-caption { position:relative; z-index:2; padding:12px 10px 16px; font-size:13px; color:var(--cyan); letter-spacing:1px; text-transform:uppercase; font-weight:700; }
+    .browser-banner { background:rgba(6,16,36,0.75); border:1px solid var(--border); border-radius:24px; padding:20px; margin-bottom:48px; backdrop-filter:blur(16px); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+    body.light .browser-banner { background:rgba(255,255,255,0.75); }
+    .browser-banner-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+    .browser-banner-head h2 { font-size:20px; color:#fff; }
+    body.light .browser-banner-head h2 { color:#0b1a33; }
+    .browser-banner-tag { font-size:12px; color:var(--cyan); background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:5px 12px; border-radius:999px; font-weight:700; }
+    .browser-banner-img { width:100%; height:auto; display:block; border-radius:16px; border:1px solid rgba(56,189,248,0.25); transition:transform .4s ease; }
+    .browser-banner-img:hover { transform:scale(1.01); }
+    .section-title { font-size:28px; font-weight:800; text-align:center; margin-bottom:28px; color:#fff; }
+    body.light .section-title { color:#0b1a33; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; perspective:1000px; margin-bottom:42px; }
+    .card { background:var(--card-bg); border:1px solid var(--border); border-radius:22px; padding:26px; backdrop-filter:blur(14px); box-shadow:0 15px 35px rgba(0,0,0,0.4); transform-style:preserve-3d; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; position:relative; overflow:hidden; }
+    .card::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,0.18),transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+    .card:hover::after { opacity:1; }
+    .card:hover { border-color:#60a5fa; box-shadow:0 22px 45px rgba(37,99,235,0.28); }
+    .card-icon { width:48px; height:48px; border-radius:14px; background:rgba(42,133,255,0.18); border:1px solid rgba(56,189,248,0.45); display:grid; place-items:center; font-size:22px; margin-bottom:16px; }
+    .card h3 { font-size:19px; margin-bottom:10px; color:#fff; }
+    body.light .card h3 { color:#0b1a33; }
+    .card p { font-size:14.5px; line-height:1.6; color:var(--muted); }
+    .trust-box { background:rgba(6,16,36,0.72); border:1px solid var(--border); border-radius:22px; padding:24px 28px; margin-bottom:42px; backdrop-filter:blur(14px); }
+    body.light .trust-box { background:rgba(255,255,255,0.72); }
+    .trust-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+    .trust-head h3 { font-size:19px; color:#fff; }
+    body.light .trust-head h3 { color:#0b1a33; }
+    .release-pill { font-size:12px; color:var(--cyan); background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:5px 12px; border-radius:999px; font-weight:700; }
+    .sha-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:rgba(3,7,18,0.75); border:1px solid rgba(42,133,255,0.25); border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:13px; }
+    body.light .sha-row { background:rgba(240,245,255,0.9); }
+    .sha-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#bae6fd; word-break:break-all; flex:1; }
+    body.light .sha-code { color:#1d4ed8; }
+    .copy-btn { background:rgba(42,133,255,0.22); color:#fff; border:1px solid rgba(124,196,255,0.45); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:12px; font-weight:700; transition:.2s; }
+    .copy-btn:hover { background:var(--neon); }
+    .trust-note { margin-top:6px; font-size:14px; line-height:1.6; color:var(--muted); }
+    .download-banner { text-align:center; padding:40px 24px; border-radius:26px; background:linear-gradient(135deg,rgba(16,42,82,0.78),rgba(7,17,36,0.92)); border:1px solid rgba(56,189,248,0.45); box-shadow:0 0 50px rgba(37,99,235,0.22); }
+    body.light .download-banner { background:linear-gradient(135deg,rgba(220,235,255,0.9),rgba(200,220,255,0.95)); }
+    .download-banner h2 { font-size:28px; margin-bottom:12px; }
+    .download-banner p { color:var(--muted); margin-bottom:24px; max-width:600px; margin-left:auto; margin-right:auto; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:48px; }
+    .stat { background:var(--card-bg); border:1px solid var(--border); border-radius:18px; padding:20px; text-align:center; backdrop-filter:blur(12px); }
+    .stat-num { font-size:34px; font-weight:900; background:linear-gradient(90deg,#fff,#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    body.light .stat-num { background:linear-gradient(90deg,#0b1a33,#1d4ed8); -webkit-background-clip:text; }
+    .stat-label { font-size:12px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:1px; }
+    .testimonials { position:relative; margin-bottom:48px; overflow:hidden; }
+    .t-track { display:flex; transition:transform .5s ease; }
+    .t-card { min-width:100%; background:var(--card-bg); border:1px solid var(--border); border-radius:22px; padding:30px; backdrop-filter:blur(14px); text-align:center; }
+    .t-card .quote { font-size:18px; font-style:italic; color:var(--text); margin-bottom:14px; }
+    .t-card .author { color:var(--cyan); font-weight:700; }
+    .t-dots { display:flex; justify-content:center; gap:8px; margin-top:14px; }
+    .t-dot { width:10px; height:10px; border-radius:50%; background:rgba(56,189,248,0.3); cursor:pointer; transition:.2s; }
+    .t-dot.active { background:var(--cyan); transform:scale(1.2); }
+    .faq { margin-bottom:48px; }
+    .faq-item { background:var(--card-bg); border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; backdrop-filter:blur(12px); }
+    .faq-q { padding:16px 20px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#fff; }
+    body.light .faq-q { color:#0b1a33; }
+    .faq-a { padding:0 20px; max-height:0; overflow:hidden; transition:max-height .35s ease, padding .35s ease; color:var(--muted); font-size:14.5px; line-height:1.6; }
+    .faq-item.open .faq-a { padding:0 20px 16px; max-height:300px; }
+    .newsletter { background:var(--card-bg); border:1px solid var(--border); border-radius:22px; padding:30px; text-align:center; margin-bottom:48px; backdrop-filter:blur(14px); }
+    .newsletter h3 { color:#fff; margin-bottom:8px; }
+    body.light .newsletter h3 { color:#0b1a33; }
+    .newsletter p { color:var(--muted); margin-bottom:16px; }
+    .nl-form { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .nl-input { padding:12px 16px; border-radius:12px; border:1px solid var(--border); background:rgba(3,7,18,0.6); color:var(--text); min-width:260px; outline:none; }
+    body.light .nl-input { background:rgba(255,255,255,0.9); color:#0b1a33; }
+    .nl-btn { padding:12px 24px; border-radius:12px; border:none; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; font-weight:700; cursor:pointer; }
+    footer { text-align:center; margin-top:40px; font-size:13px; color:rgba(147,180,220,0.7); }
+    /* scroll progress */
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#2563eb,#38bdf8,#a855f7); z-index:9999; box-shadow:0 0 10px #38bdf8; }
+    /* floating buttons */
+    .float-btn { position:fixed; bottom:24px; right:24px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; border:none; font-size:20px; cursor:pointer; box-shadow:0 8px 24px rgba(37,99,235,0.5); z-index:50; transition:.2s; display:grid; place-items:center; }
+    .float-btn:hover { transform:scale(1.1); }
+    #scroll-top { bottom:84px; background:rgba(13,33,68,0.8); }
+    #sound-toggle { bottom:144px; background:rgba(13,33,68,0.8); }
+    body.light #scroll-top,body.light #sound-toggle { background:rgba(255,255,255,0.85); color:#0b1a33; }
+    /* toast */
+    #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120px); background:rgba(13,33,68,0.95); color:#fff; padding:12px 22px; border-radius:12px; border:1px solid var(--border); box-shadow:0 10px 30px rgba(0,0,0,0.5); z-index:100; transition:transform .3s; font-size:14px; }
+    #toast.show { transform:translateX(-50%) translateY(0); }
+    /* modal */
+    #modal { position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:200; display:none; align-items:center; justify-content:center; padding:20px; }
+    #modal.open { display:flex; }
+    #modal img { max-width:90vw; max-height:85vh; border-radius:16px; box-shadow:0 0 60px rgba(42,133,255,0.5); }
+    #modal .close { position:absolute; top:20px; right:28px; font-size:32px; color:#fff; cursor:pointer; }
+    /* reveal */
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+    /* shortcuts hint */
+    .hint { position:fixed; top:12px; left:50%; transform:translateX(-50%); background:rgba(6,16,36,0.85); color:var(--muted); padding:6px 14px; border-radius:8px; font-size:12px; border:1px solid var(--border); z-index:40; opacity:0; transition:opacity .3s; }
+    .hint.show { opacity:1; }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr;} .features{grid-template-columns:1fr;} header{flex-direction:column;gap:14px;} .stats{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:600px){ .stats{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
+  <div id="scroll-progress"></div>
   <canvas id="bg-canvas"></canvas>
+  <div id="cursor-glow"></div>
 
   <div class="wrapper">
     <header>
-      <div class="brand">
-        <div class="brand-icon">M</div>
-        <span>MEGET</span>
-      </div>
-      <div class="lang-switch">
-        <button class="lang-btn active" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ka">KA</button>
+      <div class="brand"><div class="brand-icon">M</div><span>MEGET</span></div>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ka">KA</button>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Theme">🌙</button>
+        <button class="icon-btn" id="sound-btn" title="Sound">🔇</button>
       </div>
     </header>
 
-    <section class="hero">
+    <section class="hero reveal">
       <div>
         <div class="badge" data-i18n="badge">⚡ Windows • Qt WebEngine (Chromium)</div>
         <h1 data-i18n="title">Приватный браузер нового поколения MEGET</h1>
-        <p class="subtitle" data-i18n="subtitle">
-          Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.
-        </p>
+        <p class="subtitle" data-i18n="subtitle">Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.</p>
         <div class="cta-row">
-          <a class="btn-download" href="https://disk.yandex.ru/d/6s2-HApK5URJng" target="_blank" rel="noopener noreferrer">
+          <a class="btn-download" href="https://disk.yandex.ru/d/6s2-HApK5URJng" target="_blank" rel="noopener noreferrer" id="dl-btn">
             <span>⬇</span>
             <span data-i18n="downloadBtn">Скачать MEGET</span>
           </a>
           <span class="meta-note" data-i18n="meta">Бесплатно • Мгновенная ссылка • Windows 10/11</span>
         </div>
       </div>
-
       <div class="hero-visual tilt">
         <div class="promo-card">
-          <img class="model-img" src="meget-model.png" alt="Промо-иллюстрация браузера MEGET" />
+          <img class="model-img" src="meget-model.png" alt="Промо-иллюстрация браузера MEGET" id="hero-img" />
           <div class="promo-caption" data-i18n="promoCaption">MEGET • Стиль • Свобода • Приватность</div>
         </div>
       </div>
     </section>
 
-    <section class="browser-banner">
+    <section class="browser-banner reveal">
       <div class="browser-banner-head">
         <h2 data-i18n="bannerTitle">Интерфейс браузера MEGET</h2>
         <span class="browser-banner-tag" data-i18n="bannerTag">Qt WebEngine • Dark 3D UI</span>
       </div>
-      <img class="browser-banner-img" src="meget-browser-banner.png" alt="Баннер окна браузера MEGET" />
+      <img class="browser-banner-img" src="meget-browser-banner.png" alt="Баннер окна браузера MEGET" id="banner-img" />
     </section>
 
-    <h2 class="section-title" data-i18n="featuresTitle">Почему выбирают MEGET</h2>
+    <h2 class="section-title reveal" data-i18n="featuresTitle">Почему выбирают MEGET</h2>
     <section class="features">
-      <div class="card tilt">
+      <div class="card tilt reveal">
         <div class="card-icon">🛡️</div>
         <h3 data-i18n="f1Title">Акцент на приватность</h3>
         <p data-i18n="f1Desc">Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.</p>
       </div>
-      <div class="card tilt">
+      <div class="card tilt reveal">
         <div class="card-icon">🚀</div>
         <h3 data-i18n="f2Title">Движок Chromium в Qt WebEngine</h3>
         <p data-i18n="f2Desc">Настольная сборка на базе Qt WebEngine с рендерингом Chromium: открывает современные сайты и веб-приложения.</p>
       </div>
-      <div class="card tilt">
+      <div class="card tilt reveal">
         <div class="card-icon">💎</div>
         <h3 data-i18n="f3Title">3D-эстетика</h3>
         <p data-i18n="f3Desc">Глубокий тёмно-синий глассморфизм, неоновые акценты и комфортный для глаз интерфейс для долгой работы.</p>
       </div>
     </section>
 
-    <section class="trust-box">
+    <section class="stats reveal">
+      <div class="stat"><div class="stat-num" data-count="100">0</div><div class="stat-label" data-i18n="s1">Загрузок</div></div>
+      <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label" data-i18n="s2">Языка</div></div>
+      <div class="stat"><div class="stat-num" data-count="0">0</div><div class="stat-label" data-i18n="s3">Телеметрии</div></div>
+      <div class="stat"><div class="stat-num" data-count="2">0</div><div class="stat-label" data-i18n="s4">Темы</div></div>
+    </section>
+
+    <section class="trust-box reveal">
       <div class="trust-head">
         <h3 data-i18n="trustTitle">Проверка сборки и запуск в Windows</h3>
         <span class="release-pill" data-i18n="releasePill">MEGET.exe • ~200 MB • Unsigned</span>
@@ -548,12 +246,44 @@
         <code class="sha-code" id="ps-check">(Get-FileHash .\MEGET.exe -Algorithm SHA256).Hash -eq "a9c00471c8d850c406ae781d68f90df03cc781a508d2d14715a7e697095ba316"</code>
         <button class="copy-btn" type="button" data-copy-target="ps-check" data-i18n="copyBtn">Копировать</button>
       </div>
-      <p class="trust-note" data-i18n="trustNote">
-        Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.
-      </p>
+      <p class="trust-note" data-i18n="trustNote">Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.</p>
     </section>
 
-    <section class="download-banner">
+    <section class="testimonials reveal">
+      <div class="t-track" id="t-track">
+        <div class="t-card"><div class="quote" data-i18n="t1">«MEGET выглядит как браузер из будущего. Тёмный неон — просто космос.»</div><div class="author">— Alex, Windows 11</div></div>
+        <div class="t-card"><div class="quote" data-i18n="t2">«Скорость загрузки страниц приятно удивила. Никакой лишней телеметрии.»</div><div class="author">— Maria, Georgia</div></div>
+        <div class="t-card"><div class="quote" data-i18n="t3">«Наконец браузер со стилем. 3D-интерфейс работает плавно.»</div><div class="author">— David, USA</div></div>
+      </div>
+      <div class="t-dots" id="t-dots"></div>
+    </section>
+
+    <section class="faq reveal">
+      <h2 class="section-title" data-i18n="faqTitle">Частые вопросы</h2>
+      <div class="faq-item">
+        <div class="faq-q" data-toggle><span data-i18n="q1">Безопасно ли скачивать?</span><span>+</span></div>
+        <div class="faq-a" data-i18n="a1">Сборка не подписана, поэтому SmartScreen может предупредить. Сверьте SHA-256 с указанным значением.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-toggle><span data-i18n="q2">Какие системы поддерживаются?</span><span>+</span></div>
+        <div class="faq-a" data-i18n="a2">Windows 10 и Windows 11 (64-bit). Размер ~200 MB.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-toggle><span data-i18n="q3">Есть ли телеметрия?</span><span>+</span></div>
+        <div class="faq-a" data-i18n="a3">Минимум фоновых сервисов аккаунта и понятное управление историей.</div>
+      </div>
+    </section>
+
+    <section class="newsletter reveal">
+      <h3 data-i18n="nlTitle">Подпишитесь на обновления</h3>
+      <p data-i18n="nlDesc">Узнавайте о новых версиях MEGET первыми.</p>
+      <form class="nl-form" id="nl-form">
+        <input class="nl-input" type="email" id="nl-email" placeholder="email@example.com" required />
+        <button class="nl-btn" type="submit" data-i18n="nlBtn">Подписаться</button>
+      </form>
+    </section>
+
+    <section class="download-banner reveal">
       <h2 data-i18n="bottomTitle">Готовы попробовать MEGET?</h2>
       <p data-i18n="bottomDesc">Нажмите кнопку ниже для мгновенного перехода к загрузке браузера с Яндекс.Диска.</p>
       <a class="btn-download" href="https://disk.yandex.ru/d/6s2-HApK5URJng" target="_blank" rel="noopener noreferrer">
@@ -565,94 +295,135 @@
     <footer data-i18n="footer">© 2026 MEGET Browser. Все права защищены.</footer>
   </div>
 
+  <button class="float-btn" id="scroll-top" title="Top">↑</button>
+  <button class="float-btn" id="sound-toggle" title="Sound">🔈</button>
+
+  <div id="toast"></div>
+
+  <div id="modal"><span class="close" id="modal-close">&times;</span><img id="modal-img" src="" alt="" /></div>
+
+  <div class="hint" id="hint"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
+    // ---------- i18n ----------
     const i18n = {
       ru: {
-        pageTitle: "MEGET Browser — Приватный 3D-браузер",
-        metaDesc: "MEGET — десктопный браузер на базе Qt WebEngine (Chromium) с тёмно-синим 3D-интерфейсом и фокусом на приватность.",
-        badge: "⚡ Windows • Qt WebEngine (Chromium)",
-        title: "Приватный браузер нового поколения MEGET",
-        subtitle: "Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.",
-        downloadBtn: "Скачать MEGET",
-        downloadBtn2: "Скачать сейчас",
-        meta: "Бесплатно • Мгновенная ссылка • Windows 10/11",
-        promoCaption: "MEGET • Стиль • Свобода • Приватность",
-        bannerTitle: "Интерфейс браузера MEGET",
-        bannerTag: "Qt WebEngine • Dark 3D UI",
-        featuresTitle: "Почему выбирают MEGET",
-        f1Title: "Акцент на приватность",
-        f1Desc: "Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.",
-        f2Title: "Движок Chromium в Qt WebEngine",
-        f2Desc: "Настольная сборка на базе Qt WebEngine с рендерингом Chromium: открывает современные сайты и веб-приложения.",
-        f3Title: "3D-эстетика",
-        f3Desc: "Глубокий тёмно-синий глассморфизм, неоновые акценты и комфортный для глаз интерфейс для долгой работы.",
-        trustTitle: "Проверка сборки и запуск в Windows",
-        releasePill: "MEGET.exe • ~200 MB • Unsigned",
-        shaLabel: "SHA-256:",
-        copyBtn: "Копировать",
-        copiedBtn: "Скопировано",
-        trustNote: "Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.",
-        bottomTitle: "Готовы попробовать MEGET?",
-        bottomDesc: "Нажмите кнопку ниже для мгновенного перехода к загрузке браузера с Яндекс.Диска.",
-        footer: "© 2026 MEGET Browser. Все права защищены."
+        pageTitle:"MEGET Browser — Приватный 3D-браузер",
+        metaDesc:"MEGET — десктопный браузер на базе Qt WebEngine (Chromium) с тёмно-синим 3D-интерфейсом и фокусом на приватность.",
+        badge:"⚡ Windows • Qt WebEngine (Chromium)",
+        title:"Приватный браузер нового поколения MEGET",
+        subtitle:"Тёмно-синий 3D-интерфейс, мгновенная загрузка страниц, минимум лишней телеметрии и удобная работа со вкладками. Создан для скорости, стиля и конфиденциальности.",
+        downloadBtn:"Скачать MEGET",
+        downloadBtn2:"Скачать сейчас",
+        meta:"Бесплатно • Мгновенная ссылка • Windows 10/11",
+        promoCaption:"MEGET • Стиль • Свобода • Приватность",
+        bannerTitle:"Интерфейс браузера MEGET",
+        bannerTag:"Qt WebEngine • Dark 3D UI",
+        featuresTitle:"Почему выбирают MEGET",
+        f1Title:"Акцент на приватность",
+        f1Desc:"Чистый старт без лишних фоновых сервисов аккаунта и понятное управление вкладками и историей.",
+        f2Title:"Движок Chromium в Qt WebEngine",
+        f2Desc:"Настольная сборка на базе Qt WebEngine с рендерингом Chromium: открывает современные сайты и веб-приложения.",
+        f3Title:"3D-эстетика",
+        f3Desc:"Глубокий тёмно-синий глассморфизм, неоновые акценты и комфортный для глаз интерфейс для долгой работы.",
+        trustTitle:"Проверка сборки и запуск в Windows",
+        releasePill:"MEGET.exe • ~200 MB • Unsigned",
+        shaLabel:"SHA-256:",
+        copyBtn:"Копировать",
+        copiedBtn:"Скопировано",
+        trustNote:"Сборка не подписана коммерческим сертификатом Code Signing: Windows SmartScreen или Smart App Control (особенно в Windows Sandbox) могут запросить подтверждение или заблокировать запуск. Перед запуском сверьте контрольную сумму SHA-256.",
+        bottomTitle:"Готовы попробовать MEGET?",
+        bottomDesc:"Нажмите кнопку ниже для мгновенного перехода к загрузке браузера с Яндекс.Диска.",
+        footer:"© 2026 MEGET Browser. Все права защищены.",
+        s1:"Загрузок",s2:"Языка",s3:"Телеметрии",s4:"Темы",
+        t1:"«MEGET выглядит как браузер из будущего. Тёмный неон — просто космос.»",
+        t2:"«Скорость загрузки страниц приятно удивила. Никакой лишней телеметрии.»",
+        t3:"«Наконец браузер со стилем. 3D-интерфейс работает плавно.»",
+        faqTitle:"Частые вопросы",
+        q1:"Безопасно ли скачивать?",a1:"Сборка не подписана, поэтому SmartScreen может предупредить. Сверьте SHA-256 с указанным значением.",
+        q2:"Какие системы поддерживаются?",a2:"Windows 10 и Windows 11 (64-bit). Размер ~200 MB.",
+        q3:"Есть ли телеметрия?",a3:"Минимум фоновых сервисов аккаунта и понятное управление историей.",
+        nlTitle:"Подпишитесь на обновления",nlDesc:"Узнавайте о новых версиях MEGET первыми.",nlBtn:"Подписаться",
+        nlOk:"Спасибо! Вы подписаны.",nlBad:"Введите корректный email."
       },
       en: {
-        pageTitle: "MEGET Browser — Private 3D Browser",
-        metaDesc: "MEGET is a desktop browser powered by Qt WebEngine (Chromium) with a dark-blue 3D interface and privacy focus.",
-        badge: "⚡ Windows • Qt WebEngine (Chromium)",
-        title: "Next-Gen Private Browser MEGET",
-        subtitle: "Deep dark-blue 3D interface, fast page loading, minimal telemetry, and smooth tab management. Built for speed, style, and privacy.",
-        downloadBtn: "Download MEGET",
-        downloadBtn2: "Download Now",
-        meta: "Free • Direct Link • Windows 10/11",
-        promoCaption: "MEGET • Style • Freedom • Privacy",
-        bannerTitle: "MEGET Browser Interface",
-        bannerTag: "Qt WebEngine • Dark 3D UI",
-        featuresTitle: "Why Choose MEGET",
-        f1Title: "Privacy-First Setup",
-        f1Desc: "Clean start without extra account background services, with straightforward control over tabs and history.",
-        f2Title: "Chromium via Qt WebEngine",
-        f2Desc: "Desktop build powered by Qt WebEngine with Chromium rendering for modern websites and web apps.",
-        f3Title: "3D Aesthetics",
-        f3Desc: "Deep dark-blue glassmorphism, neon accents, and an eye-friendly interface designed for long sessions.",
-        trustTitle: "Build Verification & Windows Launch",
-        releasePill: "MEGET.exe • ~200 MB • Unsigned",
-        shaLabel: "SHA-256:",
-        copyBtn: "Copy",
-        copiedBtn: "Copied",
-        trustNote: "This build is not signed with a commercial Code Signing certificate: Windows SmartScreen or Smart App Control (especially inside Windows Sandbox) may prompt or block execution. Verify the SHA-256 checksum first.",
-        bottomTitle: "Ready to Try MEGET?",
-        bottomDesc: "Click the button below for an instant download link via Yandex Disk.",
-        footer: "© 2026 MEGET Browser. All rights reserved."
+        pageTitle:"MEGET Browser — Private 3D Browser",
+        metaDesc:"MEGET is a desktop browser powered by Qt WebEngine (Chromium) with a dark-blue 3D interface and privacy focus.",
+        badge:"⚡ Windows • Qt WebEngine (Chromium)",
+        title:"Next-Gen Private Browser MEGET",
+        subtitle:"Deep dark-blue 3D interface, fast page loading, minimal telemetry, and smooth tab management. Built for speed, style, and privacy.",
+        downloadBtn:"Download MEGET",
+        downloadBtn2:"Download Now",
+        meta:"Free • Direct Link • Windows 10/11",
+        promoCaption:"MEGET • Style • Freedom • Privacy",
+        bannerTitle:"MEGET Browser Interface",
+        bannerTag:"Qt WebEngine • Dark 3D UI",
+        featuresTitle:"Why Choose MEGET",
+        f1Title:"Privacy-First Setup",
+        f1Desc:"Clean start without extra account background services, with straightforward control over tabs and history.",
+        f2Title:"Chromium via Qt WebEngine",
+        f2Desc:"Desktop build powered by Qt WebEngine with Chromium rendering for modern websites and web apps.",
+        f3Title:"3D Aesthetics",
+        f3Desc:"Deep dark-blue glassmorphism, neon accents, and an eye-friendly interface designed for long sessions.",
+        trustTitle:"Build Verification & Windows Launch",
+        releasePill:"MEGET.exe • ~200 MB • Unsigned",
+        shaLabel:"SHA-256:",
+        copyBtn:"Copy",
+        copiedBtn:"Copied",
+        trustNote:"This build is not signed with a commercial Code Signing certificate: Windows SmartScreen or Smart App Control (especially inside Windows Sandbox) may prompt or block execution. Verify the SHA-256 checksum first.",
+        bottomTitle:"Ready to Try MEGET?",
+        bottomDesc:"Click the button below for an instant download link via Yandex Disk.",
+        footer:"© 2026 MEGET Browser. All rights reserved.",
+        s1:"Downloads",s2:"Languages",s3:"Telemetry",s4:"Themes",
+        t1:"“MEGET looks like a browser from the future. Dark neon is just cosmic.”",
+        t2:"“Page load speed pleasantly surprised me. No extra telemetry.”",
+        t3:"“Finally a browser with style. The 3D UI runs smoothly.”",
+        faqTitle:"FAQ",
+        q1:"Is it safe to download?",a1:"The build is unsigned, so SmartScreen may warn. Compare the SHA-256 with the value above.",
+        q2:"Which systems are supported?",a2:"Windows 10 and Windows 11 (64-bit). Size ~200 MB.",
+        q3:"Is there telemetry?",a3:"Minimal account background services and clear history control.",
+        nlTitle:"Subscribe for updates",nlDesc:"Be the first to know about new MEGET versions.",nlBtn:"Subscribe",
+        nlOk:"Thanks! You are subscribed.",nlBad:"Enter a valid email."
       },
       ka: {
-        pageTitle: "MEGET Browser — 3D ბრაუზერი",
-        metaDesc: "MEGET — დესკტოპ ბრაუზერი Qt WebEngine (Chromium) ბაზაზე, მუქი ლურჯი 3D ინტერფეისით.",
-        badge: "⚡ Windows • Qt WebEngine (Chromium)",
-        title: "ახალი თაობის ბრაუზერი MEGET",
-        subtitle: "მუქი ლურჯი 3D ინტერფეისი, გვერდების სწრაფი ჩატვირთვა, მინიმალური ტელემეტრია და ჩანართების მოსახერხებელი მართვა.",
-        downloadBtn: "ჩამოტვირთე MEGET",
-        downloadBtn2: "ჩამოტვირთე ახლა",
-        meta: "უფასო • პირდაპირი ბმული • Windows 10/11",
-        promoCaption: "MEGET • სტილი • თავისუფლება • პრივატულობა",
-        bannerTitle: "MEGET ბრაუზერის ინტერფეისი",
-        bannerTag: "Qt WebEngine • Dark 3D UI",
-        featuresTitle: "რატომ ირჩევენ MEGET-ს",
-        f1Title: "პრივატულობაზე ფოკუსი",
-        f1Desc: "სუფთა სტარტი ზედმეტი ფონური სერვისების გარეშე და ჩანართებისა თუ ისტორიის მარტივი მართვა.",
-        f2Title: "Chromium Qt WebEngine-ში",
-        f2Desc: "დესკტოპ ვერსია Qt WebEngine-ის ბაზაზე Chromium რენდერინგით თანამედროვე საიტებისთვის.",
-        f3Title: "3D ესთეტიკა",
-        f3Desc: "ღრმა მუქი ლურჯი გლასმორფიზმი, ნეონის აქცენტები და თვალისთვის კომფორტული ინტერფეისი.",
-        trustTitle: "ბილდის შემოწმება და გაშვება Windows-ზე",
-        releasePill: "MEGET.exe • ~200 MB • Unsigned",
-        shaLabel: "SHA-256:",
-        copyBtn: "კოპირება",
-        copiedBtn: "დაკოპირდა",
-        trustNote: "ბილდს არ აქვს კომერციული Code Signing სერტიფიკატი: Windows SmartScreen-მა ან Smart App Control-მა (განსაკუთრებით Windows Sandbox-ში) შესაძლოა დაბლოკოს გაშვება. გაშვებამდე შეამოწმეთ SHA-256.",
-        bottomTitle: "მზად ხართ MEGET-ის გამოსაცდელად?",
-        bottomDesc: "დააჭირეთ ღილაკს ქვემოთ Yandex Disk-იდან სწრაფი გადასვლისთვის.",
-        footer: "© 2026 MEGET Browser. ყველა უფლება დაცულია."
+        pageTitle:"MEGET Browser — 3D ბრაუზერი",
+        metaDesc:"MEGET — დესკტოპ ბრაუზერი Qt WebEngine (Chromium) ბაზაზე, მუქი ლურჯი 3D ინტერფეისით.",
+        badge:"⚡ Windows • Qt WebEngine (Chromium)",
+        title:"ახალი თაობის ბრაუზერი MEGET",
+        subtitle:"მუქი ლურჯი 3D ინტერფეისი, გვერდების მყისიერი ჩატვირთვა, მინიმალური ტელემეტრია და ჩანართების მოსახერხებელი მართვა.",
+        downloadBtn:"ჩამოტვირთე MEGET",
+        downloadBtn2:"ჩამოტვირთე ახლა",
+        meta:"უფასო • პირდაპირი ბმული • Windows 10/11",
+        promoCaption:"MEGET • სტილი • თავისუფლება • პრივატულობა",
+        bannerTitle:"MEGET ბრაუზერის ინტერფეისი",
+        bannerTag:"Qt WebEngine • Dark 3D UI",
+        featuresTitle:"რატომ ირჩევენ MEGET-ს",
+        f1Title:"პრივატულობაზე ფოკუსი",
+        f1Desc:"სუფთა სტარტი ზედმეტი ფონური სერვისების გარეშე და ჩანართებისა თუ ისტორიის მარტივი მართვა.",
+        f2Title:"Chromium Qt WebEngine-ში",
+        f2Desc:"დესკტოპ ვერსია Qt WebEngine-ის ბაზაზე Chromium რენდერინგით თანამედროვე საიტებისთვის.",
+        f3Title:"3D ესთეტიკა",
+        f3Desc:"ღრმა მუქი ლურჯი გლასმორფიზმი, ნეონის აქცენტები და თვალებისთვის კომფორტული ინტერფეისი.",
+        trustTitle:"ბილდის შემოწმება და გაშვება Windows-ზე",
+        releasePill:"MEGET.exe • ~200 MB • Unsigned",
+        shaLabel:"SHA-256:",
+        copyBtn:"კოპირება",
+        copiedBtn:"დაკოპირდა",
+        trustNote:"ბილდს არ აქვს კომერციული Code Signing სერტიფიკატი: Windows SmartScreen-მა ან Smart App Control-მა (განსაკუთრებით Windows Sandbox-ში) შესაძლოა დაბლოკოს გაშვება. გაშვებამდე შეამოწმეთ SHA-256.",
+        bottomTitle:"მზად ხართ MEGET-ის გამოსაცდელად?",
+        bottomDesc:"დააჭირეთ ღილაკს ქვემოთ Yandex Disk-იდან მყისიერი ჩამოტვირთვისთვის.",
+        footer:"© 2026 MEGET Browser. ყველა უფლება დაცულია.",
+        s1:"ჩამოტვირთვები",s2:"ენები",s3:"ტელემეტრია",s4:"თემები",
+        t1:"„MEGET მომავლის ბრაუზერივით გამოიყურება. მუქი ნეონი უბრალოდ კოსმოსია.“",
+        t2:"„გვერდების ჩატვირთვის სიჩქარემ სასიამოვნოდ გამაკვირვა. ზედმეტი ტელემეტრია არა.“",
+        t3:"„ბოლოს ბრაუზერი სტილით. 3D ინტერფეისი გლუვად მუშაობს.“",
+        faqTitle:"ხშირი კითხვები",
+        q1:"უსაფრთხოა ჩამოტვირთვა?",a1:"ბილდი არ არის ხელმოწერილი, ამიტომ SmartScreen-მა შეიძლება გააფრთხილოს. შეადარეთ SHA-256.",
+        q2:"რომელი სისტემები მხარდაჭერილია?",a2:"Windows 10 და Windows 11 (64-bit). ზომა ~200 MB.",
+        q3:"არის თუ არა ტელემეტრია?",a3:"მინიმალური ფონური სერვისები და ისტორიის გასაგები კონტროლი.",
+        nlTitle:"გამოიწერეთ განახლებები",nlDesc:"პირველებმა გაიგეთ MEGET-ის ახალი ვერსიების შესახებ.",nlBtn:"გამოწერა",
+        nlOk:"მადლობა! თქვენ გამოწერილი ხართ.",nlBad:"შეიყვანეთ სწორი email."
       }
     };
 
@@ -668,7 +439,6 @@
       document.title = dict.pageTitle;
       if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
       if (ogTitle) ogTitle.setAttribute("content", dict.pageTitle);
-
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
@@ -680,9 +450,11 @@
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         applyLang(btn.dataset.lang);
+        playClick();
       });
     });
 
+    // copy
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const target = document.getElementById(btn.dataset.copyTarget);
@@ -691,70 +463,362 @@
           await navigator.clipboard.writeText(target.textContent.trim());
           btn.textContent = i18n[currentLang].copiedBtn;
           setTimeout(() => { btn.textContent = i18n[currentLang].copyBtn; }, 1600);
+          toast(i18n[currentLang].copiedBtn);
+          playSuccess();
         } catch (_) {}
       });
     });
 
+    // tilt
     document.querySelectorAll('.tilt').forEach(el => {
       el.addEventListener('mousemove', e => {
         const rect = el.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
         el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+        // card glow tracking
+        el.style.setProperty('--mx', ((e.clientX - rect.left)/rect.width*100)+'%');
+        el.style.setProperty('--my', ((e.clientY - rect.top)/rect.height*100)+'%');
       });
       el.addEventListener('mouseleave', () => {
         el.style.transform = 'rotateY(0deg) rotateX(0deg)';
       });
     });
+    document.querySelectorAll('.card').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - rect.left)/rect.width*100)+'%');
+        el.style.setProperty('--my', ((e.clientY - rect.top)/rect.height*100)+'%');
+      });
+    });
 
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let w, h, particles;
+    // ripple on download buttons
+    document.querySelectorAll('.btn-download').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const rect = btn.getBoundingClientRect();
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const size = Math.max(rect.width, rect.height);
+        r.style.width = r.style.height = size + 'px';
+        r.style.left = (e.clientX - rect.left - size/2) + 'px';
+        r.style.top = (e.clientY - rect.top - size/2) + 'px';
+        btn.appendChild(r);
+        setTimeout(() => r.remove(), 600);
+        playClick();
+      });
+    });
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      particles = Array.from({ length: 65 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 2 + 1
-      }));
+    // ---------- Audio ----------
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function tone(freq, dur, type='sine', gain=0.08, slide=0) {
+      ensureAudio();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(1, freq+slide), audioCtx.currentTime+dur);
+      g.gain.setValueAtTime(gain, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+dur);
+      o.connect(g).connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime+dur);
+    }
+    function playClick(){ tone(660,0.08,'square',0.05); }
+    function playHover(){ tone(880,0.05,'sine',0.03); }
+    function playSuccess(){ tone(523,0.1,'sine',0.08); setTimeout(()=>tone(659,0.1,'sine',0.08),100); setTimeout(()=>tone(784,0.15,'sine',0.08),200); }
+    function playDownload(){ tone(440,0.12,'triangle',0.09); setTimeout(()=>tone(554,0.12,'triangle',0.09),120); setTimeout(()=>tone(659,0.2,'triangle',0.09),240); }
+
+    let ambientNodes = null;
+    let ambientOn = false;
+    function startAmbient() {
+      ensureAudio();
+      if (ambientNodes) return;
+      const ctx = audioCtx;
+      const osc1 = ctx.createOscillator(); osc1.type='sine'; osc1.frequency.value=55;
+      const osc2 = ctx.createOscillator(); osc2.type='triangle'; osc2.frequency.value=82.4;
+      const filter = ctx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=420;
+      const gain = ctx.createGain(); gain.gain.value=0.0001;
+      const lfo = ctx.createOscillator(); lfo.frequency.value=0.07;
+      const lfoGain = ctx.createGain(); lfoGain.gain.value=0.012;
+      lfo.connect(lfoGain).connect(gain.gain);
+      osc1.connect(filter); osc2.connect(filter); filter.connect(gain).connect(ctx.destination);
+      osc1.start(); osc2.start(); lfo.start();
+      gain.gain.exponentialRampToValueAtTime(0.022, ctx.currentTime+1.2);
+      ambientNodes = {osc1,osc2,lfo,gain};
+      ambientOn = true;
+    }
+    function stopAmbient() {
+      if (!ambientNodes) return;
+      const n = ambientNodes;
+      n.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.6);
+      setTimeout(() => { try{n.osc1.stop();n.osc2.stop();n.lfo.stop();}catch(_){} }, 700);
+      ambientNodes = null;
+      ambientOn = false;
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
+    const soundBtn = document.getElementById('sound-btn');
+    const soundToggleFloat = document.getElementById('sound-toggle');
+    function updateSoundBtn() {
+      const label = ambientOn ? '🔈' : '🔇';
+      soundBtn.textContent = label;
+      soundToggleFloat.textContent = label;
+    }
+    function toggleSound() {
+      ensureAudio();
+      if (ambientOn) stopAmbient(); else startAmbient();
+      updateSoundBtn();
+      playClick();
+    }
+    soundBtn.addEventListener('click', toggleSound);
+    soundToggleFloat.addEventListener('click', toggleSound);
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
-        ctx.fill();
+    // hover sounds on buttons
+    document.querySelectorAll('button,a.btn-download').forEach(el => {
+      el.addEventListener('mouseenter', () => { if (ambientOn) playHover(); });
+    });
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(42, 133, 255, ${(1 - dist / 130) * 0.25})`;
-            ctx.stroke();
-          }
-        }
+    // ---------- Theme ----------
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      document.body.classList.toggle('light', t === 'light');
+      themeBtn.textContent = t === 'light' ? '☀️' : '🌙';
+      localStorage.setItem('meget-theme', t);
+    }
+    themeBtn.addEventListener('click', () => {
+      const cur = document.body.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(cur === 'light' ? 'dark' : 'light');
+      playClick();
+    });
+    applyTheme(localStorage.getItem('meget-theme') || 'dark');
+
+    // ---------- Toast ----------
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    // ---------- Modal image preview ----------
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    function openModal(src) { modalImg.src = src; modal.classList.add('open'); }
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.querySelectorAll('#hero-img,#banner-img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openModal(img.src));
+    });
+
+    // ---------- Testimonials carousel ----------
+    const tTrack = document.getElementById('t-track');
+    const tDots = document.getElementById('t-dots');
+    const tCount = tTrack.children.length;
+    let tIndex = 0;
+    for (let i=0;i<tCount;i++){
+      const d = document.createElement('div');
+      d.className = 't-dot' + (i===0?' active':'');
+      d.addEventListener('click', () => { tIndex=i; updateT(); });
+      tDots.appendChild(d);
+    }
+    function updateT() {
+      tTrack.style.transform = `translateX(-${tIndex*100}%)`;
+      tDots.querySelectorAll('.t-dot').forEach((d,i)=>d.classList.toggle('active', i===tIndex));
+    }
+    setInterval(() => { tIndex = (tIndex+1)%tCount; updateT(); }, 5000);
+
+    // ---------- FAQ ----------
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('open');
+        playClick();
+      });
+    });
+
+    // ---------- Newsletter ----------
+    document.getElementById('nl-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (ok) {
+        toast(i18n[currentLang].nlOk);
+        playSuccess();
+        e.target.reset();
+      } else {
+        toast(i18n[currentLang].nlBad);
+        playClick();
       }
-      requestAnimationFrame(draw);
-    }
+    });
 
-    window.addEventListener('resize', resize);
-    resize();
-    draw();
+    // ---------- Scroll progress & top button ----------
+    const progressBar = document.getElementById('scroll-progress');
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      const sc = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max>0 ? sc/max*100 : 0) + '%';
+      scrollTopBtn.style.opacity = sc > 300 ? '1' : '0.4';
+    });
+    scrollTopBtn.addEventListener('click', () => { window.scrollTo({top:0,behavior:'smooth'}); playClick(); });
+
+    // ---------- Reveal on scroll ----------
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ---------- Animated counters ----------
+    const counters = document.querySelectorAll('[data-count]');
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const target = +el.dataset.count;
+        let v = 0;
+        const step = Math.max(1, Math.ceil(target/40));
+        const iv = setInterval(() => {
+          v += step;
+          if (v >= target) { v = target; clearInterval(iv); }
+          el.textContent = v;
+        }, 40);
+        cio.unobserve(el);
+      });
+    }, {threshold:0.4});
+    counters.forEach(c => cio.observe(c));
+
+    // ---------- Cursor glow ----------
+    const cursorGlow = document.getElementById('cursor-glow');
+    let cgX=0,cgY=0;
+    document.addEventListener('mousemove', e => {
+      cgX += (e.clientX - cgX)*0.15;
+      cgY += (e.clientY - cgY)*0.15;
+      cursorGlow.style.left = cgX + 'px';
+      cursorGlow.style.top = cgY + 'px';
+    });
+
+    // ---------- Keyboard shortcuts ----------
+    const hint = document.getElementById('hint');
+    function showHint(msg){ hint.textContent = msg; hint.classList.add('show'); setTimeout(()=>hint.classList.remove('show'),2200); }
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'm' || e.key === 'M') { toggleSound(); showHint('M: sound'); }
+      if (e.key === 't' || e.key === 'T') { themeBtn.click(); showHint('T: theme'); }
+      if (e.key === 'l' || e.key === 'L') {
+        const langs = ['ru','en','ka'];
+        const idx = (langs.indexOf(currentLang)+1)%langs.length;
+        document.querySelector(`.lang-btn[data-lang="${langs[idx]}"]`).click();
+        showHint('L: language');
+      }
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    // ---------- Konami easter egg ----------
+    const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let ki = 0;
+    document.addEventListener('keydown', e => {
+      if (e.key === konami[ki]) { ki++; if (ki === konami.length) { ki=0; document.body.style.filter='hue-rotate(180deg)'; toast('🎮 Konami!'); playSuccess(); setTimeout(()=>document.body.style.filter='',3000); } }
+      else ki = 0;
+    });
+
+    // ---------- Three.js 3D background ----------
+    (function init3D() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('bg-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+      camera.position.z = 60;
+      const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // starfield
+      const starCount = 1800;
+      const starGeo = new THREE.BufferGeometry();
+      const starPos = new Float32Array(starCount*3);
+      for (let i=0;i<starCount;i++){
+        starPos[i*3] = (Math.random()-0.5)*220;
+        starPos[i*3+1] = (Math.random()-0.5)*220;
+        starPos[i*3+2] = (Math.random()-0.5)*220;
+      }
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos,3));
+      const starMat = new THREE.PointsMaterial({color:0x38bdf8, size:0.7, transparent:true, opacity:0.85});
+      const stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
+
+      // floating meshes
+      const geos = [new THREE.IcosahedronGeometry(6,0), new THREE.OctahedronGeometry(5,0), new THREE.TorusKnotGeometry(4,1.2,64,8), new THREE.DodecahedronGeometry(5,0)];
+      const meshes = [];
+      for (let i=0;i<7;i++){
+        const g = geos[i % geos.length];
+        const m = new THREE.MeshStandardMaterial({
+          color: i%2===0 ? 0x2a85ff : 0xa855f7,
+          emissive: i%2===0 ? 0x0a2a66 : 0x3a1a66,
+          metalness:0.6, roughness:0.3,
+          wireframe: Math.random() > 0.5,
+          transparent:true, opacity:0.35
+        });
+        const mesh = new THREE.Mesh(g, m);
+        mesh.position.set((Math.random()-0.5)*80, (Math.random()-0.5)*60, (Math.random()-0.5)*40);
+        mesh.userData = { rx: (Math.random()-0.5)*0.01, ry: (Math.random()-0.5)*0.01, baseY: mesh.position.y, phase: Math.random()*Math.PI*2 };
+        meshes.push(mesh);
+        scene.add(mesh);
+      }
+
+      // lights
+      scene.add(new THREE.AmbientLight(0x2a85ff, 0.35));
+      const pl1 = new THREE.PointLight(0x38bdf8, 1.6, 120); pl1.position.set(30,20,40); scene.add(pl1);
+      const pl2 = new THREE.PointLight(0xa855f7, 1.2, 120); pl2.position.set(-30,-20,30); scene.add(pl2);
+
+      scene.fog = new THREE.Fog(0x030712, 40, 180);
+
+      let mouseX=0, mouseY=0;
+      document.addEventListener('mousemove', e => {
+        mouseX = (e.clientX/window.innerWidth - 0.5)*2;
+        mouseY = (e.clientY/window.innerHeight - 0.5)*2;
+      });
+
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.016;
+        stars.rotation.y += 0.0006;
+        stars.rotation.x += 0.00025;
+        meshes.forEach(m => {
+          m.rotation.x += m.userData.rx;
+          m.rotation.y += m.userData.ry;
+          m.position.y = m.userData.baseY + Math.sin(t + m.userData.phase)*4;
+        });
+        camera.position.x += (mouseX*6 - camera.position.x)*0.04;
+        camera.position.y += (-mouseY*6 - camera.position.y)*0.04;
+        camera.lookAt(0,0,0);
+        pl1.position.x = 30 + Math.sin(t*0.5)*10;
+        pl2.position.x = -30 + Math.cos(t*0.4)*10;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth/window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+
+    // ---------- Download sound ----------
+    document.querySelectorAll('a.btn-download').forEach(a => {
+      a.addEventListener('click', () => playDownload());
+    });
+
+    // init lang
+    applyLang('ru');
+    updateSoundBtn();
   </script>
 </body>
 </html>
